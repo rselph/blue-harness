@@ -294,8 +294,9 @@ def main(argv=None):
                    if len(d) == 6 and d.startswith("run-") and d[4:].isdigit()
                    and os.path.isdir(os.path.join(a.out_dir, d)))
     if stale or os.path.exists(os.path.join(a.out_dir, "summary.json")):
+        # stderr under --json, like the honesty banner: stdout must stay parseable.
         print(f"  NOTE: clearing {len(stale)} stale run-NN/ dir(s) + summary.json "
-              f"from {a.out_dir}")
+              f"from {a.out_dir}", file=sys.stderr if a.json else sys.stdout)
         for d in stale:
             shutil.rmtree(os.path.join(a.out_dir, d), ignore_errors=True)
         try:
